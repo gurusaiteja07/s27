@@ -30,20 +30,21 @@
 
 ## Rebuild the APK yourself
 
-The Android Studio project lives in **`/home/user/android/`** (in the workspace).
-
 ```bash
-cd android
-echo "sdk.dir=/path/to/android-sdk" > local.properties   # already set in this workspace
-gradle assembleDebug        # or open the folder in Android Studio → Build APK(s)
+# one-time toolchain setup (JDK 21 + Android SDK 34 + Gradle 8.7 → $HOME)
+bash ../../android-setup.sh
+
+# build (the script prints the exact command; essentially:)
+export JAVA_HOME=$(echo $HOME/jdk/jdk-21*) && export PATH="$JAVA_HOME/bin:$PATH"
+$HOME/gradle-8.7/bin/gradle -p . assembleDebug --no-daemon
 # output: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 - The build auto-copies the latest website files into `app/src/main/assets/`
   (task `syncWebApp`), so after editing the web app just rebuild.
+- `android/local.properties` (sdk.dir) is created by the setup script —
+  it is intentionally not committed (machine-specific).
 - Requires JDK 17+ (with `jlink`), Android SDK 34, Gradle 8.x.
-- This workspace uses: `JAVA_HOME=/home/user/jdk/jdk-21.0.13.1+2`,
-  `ANDROID_HOME=/home/user/android-sdk`, Gradle at `/home/user/gradle-8.7/bin/gradle`.
 
 ## Alternative: install as PWA (no APK)
 

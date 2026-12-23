@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.s27tracker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.s27tracker"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Bundle the web app into assets/ automatically before each build
+tasks.register('syncWebApp', Copy) {
+    from "${rootDir}/../iit-kgp-tracker"
+    into "${projectDir}/src/main/assets"
+    exclude 'apk/**', '*.md'
+}
+preBuild.dependsOn 'syncWebApp'
